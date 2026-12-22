@@ -1,0 +1,174 @@
+# Telco Customer Churn Prediction
+
+## Project Overview
+
+An end-to-end machine learning project that predicts whether a telecommunications customer is likely to leave the company.
+
+The project uses a scikit-learn Pipeline that combines data preprocessing and Logistic Regression, with cross-validated hyperparameter tuning and evaluation on a held-out test set.
+
+## Dataset
+
+The project uses the Telco Customer Churn dataset.
+
+- Total customers: 7,043
+- Original columns: 21
+- Input features: 19
+- Target variable: Churn
+- No Churn: 5,174 customers
+- Churn: 1,869 customers
+
+## Technologies Used
+
+- Python
+- Pandas
+- NumPy
+- Scikit-learn
+- Joblib
+- Git and GitHub
+
+## Machine Learning Workflow
+
+1. Load and explore the dataset.
+2. Remove the unnecessary customerID column.
+3. Convert TotalCharges into numerical data.
+4. Separate input features and target labels.
+5. Perform an 80/20 stratified train-test split.
+6. Build a baseline model using DummyClassifier.
+7. Preprocess numerical and categorical features.
+8. Train a Logistic Regression Pipeline.
+9. Perform hyperparameter tuning using GridSearchCV.
+10. Evaluate the best model on unseen test data.
+11. Save and reload the trained Pipeline using Joblib.
+12. Generate predictions for new customers.
+
+## Preprocessing
+
+### Numerical Features
+
+- SimpleImputer with median strategy
+- StandardScaler
+
+### Categorical Features
+
+- SimpleImputer with most frequent strategy
+- OneHotEncoder with unknown category handling
+
+ColumnTransformer combines both preprocessing workflows into a single Pipeline with Logistic Regression.
+
+## Hyperparameter Tuning
+
+GridSearchCV is used with five-fold cross-validation and F1 score as the selection metric.
+
+- Hyperparameter combinations: 8
+- Cross-validation fits: 40
+- Best alpha: 1
+- Best class weight: balanced
+- Best cross-validation F1 score: 0.6332
+
+## Model Performance
+
+| Metric | Result |
+|---|---:|
+| Baseline training accuracy | 73.46% |
+| Initial model training accuracy | 80.60% |
+| Best cross-validation F1 score | 63.32% |
+| Final test accuracy | 73.81% |
+| Test precision | 50.43% |
+| Test recall | 78.34% |
+| Test F1 score | 61.36% |
+
+### Confusion Matrix
+
+| Actual / Predicted | No Churn | Churn |
+|---|---:|---:|
+| No Churn | 747 | 288 |
+| Churn | 81 | 293 |
+
+The model correctly identifies 293 out of 374 actual churners. F1 score is prioritized because the dataset is imbalanced.
+
+## Project Structure
+
+```
+PAI 2/
+├── data/
+│   └── data.csv
+├── src/
+│   ├── __init__.py
+│   ├── data_split.py
+│   ├── pipeline.py
+│   ├── search.py
+│   └── evaluate_save.py
+├── explore.py
+├── train.py
+├── predict.py
+├── model.joblib
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
+
+## Installation
+
+Create a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Activate the virtual environment on Windows:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Install the required dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Ensure the dataset is available at `data/data.csv`.
+
+## Training the Model
+
+Run the complete machine learning workflow:
+
+```bash
+python train.py
+```
+
+This performs preprocessing, hyperparameter tuning, evaluation and model saving.
+
+## Making Predictions
+
+Run:
+
+```bash
+python predict.py
+```
+
+The script loads the saved Pipeline and predicts customer churn without retraining.
+
+Example output:
+
+```
+Prediction: Customer will likely churn
+Estimated Churn Probability: 88.64%
+```
+
+The estimated probability is a model output and is not calibrated as a real-world churn probability.
+
+## Model Persistence
+
+The trained Pipeline is saved as `model.joblib`. Reloaded model predictions are verified against the original model predictions.
+
+## Future Improvements
+
+- Flask backend
+- HTML, CSS and JavaScript frontend
+- Interactive customer prediction form
+- Online website deployment
+
+## Conclusion
+
+This project demonstrates an end-to-end machine learning workflow using scikit-learn, including preprocessing, cross-validation, hyperparameter optimization, held-out test evaluation and model persistence.
